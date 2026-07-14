@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: personatwin-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: QDRANT_URL
+        sync: false
+    disk:
+      name: personatwin-data
+      mountPath: /app/data
+      sizeGB: 1
